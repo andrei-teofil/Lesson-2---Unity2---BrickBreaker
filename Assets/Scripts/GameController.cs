@@ -13,7 +13,6 @@ public class GameController : MonoBehaviour
     public TextMeshProUGUI levelText;
     public BrickGenerator generator;
 
-
     // Start is called before the first frame update
     void Start()
     {
@@ -40,9 +39,10 @@ public class GameController : MonoBehaviour
         }
     }
 
-    public void ManageRestart(bool isLost) {
-        string msg = (isLost ? "You lost!" : "You won!") + $"\nRestart in\n{restartTimer}.";
-        
+    public void ManageRestart(bool isLost)
+    {
+        string msg = (isLost ? "You lost!" : "You won!") + $"\nRestart in\n{restartTimer}";
+
         if(restartTimer > 0)
         {
             restartTimer -= Time.deltaTime;
@@ -54,7 +54,7 @@ public class GameController : MonoBehaviour
             SceneManager.LoadScene(0);
         }
 
-        restartText.enabled = true;
         restartText.text = msg;
+        restartText.enabled = true;
     }
 }
